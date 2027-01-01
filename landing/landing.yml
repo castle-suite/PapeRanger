@@ -4,15 +4,15 @@
 name: PapeRanger
 tagline: household paperwork, self-hosted
 class: ranger
-url: https://www.gustavofurtado.com/PapeRanger/
+url: https://castle.dev.br/PapeRanger/
 icon: docs/assets/icon.png
 icon_alt: "PapeRanger icon: a hooded ranger with a bow under a full moon"
 favicon: docs/assets/favicon.png
 card: docs/assets/readme-banner.webp
 links:
   start: docs/installation/
-  source: https://github.com/GusFurtado/PapeRanger
-  releases: https://github.com/GusFurtado/PapeRanger/releases
+  source: https://github.com/castle-suite/PapeRanger
+  releases: https://github.com/castle-suite/PapeRanger/releases
 hero:
   title: Every household paper, one tap away.
   lede: >-
