@@ -1,6 +1,6 @@
-name: Docker image
+name: Release
 
-# Images are published from releases only, and only when the release's tag is a
+# Publishes the Docker image. Images are published from releases only, and only when the release's tag is a
 # version: v1.2.3 or 1.2.3, optionally with a pre-release suffix (v1.2.3-rc.1).
 # A full release is tagged 1.2.3, 1.2 and latest; a pre-release only 1.2.3-rc.1.
 on:
@@ -24,7 +24,7 @@ jobs:
             echo "is_version=false" >> "$GITHUB_OUTPUT"
           fi
 
-  publish:
+  image:
     needs: check
     if: needs.check.outputs.is_version == 'true'
     runs-on: ubuntu-latest
