@@ -12,9 +12,9 @@ Everything lives in one small container and one folder of plain files, with read
 that you can open, copy or back up without the app. Encryption at rest and a login are there
 when you want them.
 
-[![Release](https://img.shields.io/github/v/release/GusFurtado/PapeRanger)](https://github.com/GusFurtado/PapeRanger/releases)
-[![CI](https://github.com/GusFurtado/PapeRanger/actions/workflows/ci.yml/badge.svg)](https://github.com/GusFurtado/PapeRanger/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/GusFurtado/PapeRanger)](about.md#license)
+[![Release](https://img.shields.io/github/v/release/castle-suite/PapeRanger)](https://github.com/castle-suite/PapeRanger/releases)
+[![CI](https://github.com/castle-suite/PapeRanger/actions/workflows/ci.yml/badge.svg)](https://github.com/castle-suite/PapeRanger/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/castle-suite/PapeRanger)](about.md#license)
 
 ## Features
 

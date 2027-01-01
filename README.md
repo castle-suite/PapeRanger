@@ -5,14 +5,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GusFurtado/PapeRanger/releases"><img src="https://img.shields.io/github/v/release/GusFurtado/PapeRanger" alt="Release"></a>
-  <a href="https://github.com/GusFurtado/PapeRanger/pkgs/container/paperanger"><img src="https://img.shields.io/badge/image-ghcr.io-2496ED?logo=docker&logoColor=white" alt="Docker image"></a>
-  <a href="https://github.com/GusFurtado/PapeRanger/actions/workflows/ci.yml"><img src="https://github.com/GusFurtado/PapeRanger/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/GusFurtado/PapeRanger/blob/main/LICENSE"><img src="https://img.shields.io/github/license/GusFurtado/PapeRanger" alt="License"></a>
+  <a href="https://github.com/castle-suite/PapeRanger/releases"><img src="https://img.shields.io/github/v/release/castle-suite/PapeRanger" alt="Release"></a>
+  <a href="https://github.com/users/GusFurtado/packages/container/package/paperanger"><img src="https://img.shields.io/badge/image-ghcr.io-2496ED?logo=docker&logoColor=white" alt="Docker image"></a>
+  <a href="https://github.com/castle-suite/PapeRanger/actions/workflows/ci.yml"><img src="https://github.com/castle-suite/PapeRanger/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/castle-suite/PapeRanger/blob/main/LICENSE"><img src="https://img.shields.io/github/license/castle-suite/PapeRanger" alt="License"></a>
 </p>
 
 <p align="center">
-  <b><a href="https://www.gustavofurtado.com/PapeRanger/docs/">Documentation</a></b>
+  <b><a href="https://castle.dev.br/PapeRanger/docs/">Documentation</a></b>
 </p>
 
 IDs, exam results, receipts, contracts, vaccination cards: photograph a document with your phone
@@ -20,7 +20,7 @@ IDs, exam results, receipts, contracts, vaccination cards: photograph a document
 
 The name is *papelada* (Portuguese for "paperwork", or more precisely "a pile of papers")
 plus a ranger to keep it in order. Up to v0.4 it was called Papelada; see
-[upgrading from Papelada](https://www.gustavofurtado.com/PapeRanger/docs/installation/#upgrading-from-papelada).
+[upgrading from Papelada](https://castle.dev.br/PapeRanger/docs/installation/#upgrading-from-papelada).
 
 ## Installation
 
@@ -28,14 +28,14 @@ You need Docker with Compose.
 
 ```sh
 mkdir paperanger && cd paperanger
-curl -O https://raw.githubusercontent.com/GusFurtado/PapeRanger/main/docker-compose.yml
-curl -o .env https://raw.githubusercontent.com/GusFurtado/PapeRanger/main/.env.example
+curl -O https://raw.githubusercontent.com/castle-suite/PapeRanger/main/docker-compose.yml
+curl -o .env https://raw.githubusercontent.com/castle-suite/PapeRanger/main/.env.example
 mkdir documents
 docker compose up -d
 ```
 
 Then open http://localhost:8080. The settings in `.env` are explained in the
-[installation guide](https://www.gustavofurtado.com/PapeRanger/docs/installation/).
+[installation guide](https://castle.dev.br/PapeRanger/docs/installation/).
 
 ## Features
 

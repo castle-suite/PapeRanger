@@ -3,7 +3,7 @@
 ## License
 
 PapeRanger is released under the
-[MIT License](https://github.com/GusFurtado/PapeRanger/blob/main/LICENSE).
+[MIT License](https://github.com/castle-suite/PapeRanger/blob/main/LICENSE).
 
 ## Credits
 
@@ -12,7 +12,7 @@ Icons from [Lucide](https://lucide.dev) (ISC), the crop box by
 [Pillow](https://python-pillow.org) (MIT-CMU), PDFs by
 [pypdf](https://github.com/py-pdf/pypdf) (BSD), and the wordmark in
 [Montserrat](https://github.com/JulietaUla/Montserrat) (SIL OFL), outlined.
-Their licenses are in [`frontend/vendor/`](https://github.com/GusFurtado/PapeRanger/tree/main/frontend/vendor).
+Their licenses are in [`frontend/vendor/`](https://github.com/castle-suite/PapeRanger/tree/main/frontend/vendor).
 
 ## Contributing
 

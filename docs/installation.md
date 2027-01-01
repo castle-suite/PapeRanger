@@ -4,8 +4,8 @@ You need Docker with Compose.
 
 ```sh
 mkdir paperanger && cd paperanger
-curl -O https://raw.githubusercontent.com/GusFurtado/PapeRanger/main/docker-compose.yml
-curl -o .env https://raw.githubusercontent.com/GusFurtado/PapeRanger/main/.env.example
+curl -O https://raw.githubusercontent.com/castle-suite/PapeRanger/main/docker-compose.yml
+curl -o .env https://raw.githubusercontent.com/castle-suite/PapeRanger/main/.env.example
 mkdir documents          # or point DOCUMENTS_PATH in .env at an existing folder
 docker compose up -d
 ```
