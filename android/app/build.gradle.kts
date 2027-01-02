@@ -15,6 +15,10 @@ fun versionCodeOf(version: String): Int {
     return maxOf(1, major.toInt() * 1_000_000 + minor.toInt() * 10_000 + patch.toInt() * 100 + last)
 }
 
+// Where the release's key is. Without it (on a computer, or in a pull request), the release
+// build comes out unsigned.
+val keystore = providers.environmentVariable("ANDROID_KEYSTORE").orNull
+
 android {
     // The code is the same in every Castle app; what tells them apart is the
     // application id, the manifest and the resources.
@@ -29,12 +33,24 @@ android {
         versionName = appVersion
     }
 
+    signingConfigs {
+        if (keystore != null) {
+            create("release") {
+                storeFile = file(keystore)
+                storePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD").get()
+                keyAlias = defaultConfig.applicationId!!.substringAfterLast('.')
+                keyPassword = storePassword
+            }
+        }
+    }
+
     buildTypes {
         debug {
             // Installs next to the released app.
             applicationIdSuffix = ".debug"
         }
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))

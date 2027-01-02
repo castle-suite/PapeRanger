@@ -55,7 +55,7 @@ promises:
       text: Optional encryption and a password, switched on whenever you want.
     - icon: smartphone
       title: Made for the phone
-      text: Multi-page documents straight from the camera, plus PDFs and any other file.
+      text: Documents straight from the camera, plus an Android app that takes files shared from other apps.
     - icon: file-down
       title: One PDF when you need it
       text: Download a document, or a whole selection, as a single PDF to send on.

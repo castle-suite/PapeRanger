@@ -16,7 +16,7 @@ Create the documents folder yourself before starting. If Docker creates it, it
 belongs to root, and PapeRanger (which never runs as root) can't write to it.
 
 `latest` is the newest release. To stay on one version, use its tag instead, e.g.
-`ghcr.io/gusfurtado/paperanger:0.5.0`, or `:0.5` to also get its 0.5.x bug-fix releases.
+`ghcr.io/castle-suite/paperanger:0.6.0`, or `:0.6` to also get its 0.6.x bug-fix releases.
 
 ## Configuration
 
@@ -38,11 +38,17 @@ or `PASSWORD_FILE` to the secret's path inside the container.
 your shell exports a `USERNAME` of its own, PapeRanger will refuse to start (it has no
 `PASSWORD`) until you unset it or give it one.
 
+## Upgrading from v0.5
+
+The image moved to `ghcr.io/castle-suite/paperanger`, and the old `ghcr.io/gusfurtado/paperanger`
+gets no more releases. In your `docker-compose.yml`, change the image to
+`ghcr.io/castle-suite/paperanger:latest`, then run `docker compose up -d`. Nothing else changes.
+
 ## Upgrading from Papelada
 
 PapeRanger was called Papelada up to v0.4. Your documents folder carries over as it is:
 
-1. In your `docker-compose.yml`, change the image to `ghcr.io/gusfurtado/paperanger:latest`
+1. In your `docker-compose.yml`, change the image to `ghcr.io/castle-suite/paperanger:latest`
    (the old `ghcr.io/gusfurtado/papelada` image gets no more releases). Renaming the
    service and `container_name` to `paperanger` is optional.
 2. Run `docker compose up -d`.
