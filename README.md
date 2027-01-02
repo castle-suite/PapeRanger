@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/castle-suite/PapeRanger/releases"><img src="https://img.shields.io/github/v/release/castle-suite/PapeRanger" alt="Release"></a>
-  <a href="https://github.com/users/GusFurtado/packages/container/package/paperanger"><img src="https://img.shields.io/badge/image-ghcr.io-2496ED?logo=docker&logoColor=white" alt="Docker image"></a>
+  <a href="https://github.com/castle-suite/PapeRanger/pkgs/container/paperanger"><img src="https://img.shields.io/badge/image-ghcr.io-2496ED?logo=docker&logoColor=white" alt="Docker image"></a>
   <a href="https://github.com/castle-suite/PapeRanger/actions/workflows/ci.yml"><img src="https://github.com/castle-suite/PapeRanger/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/castle-suite/PapeRanger/blob/main/LICENSE"><img src="https://img.shields.io/github/license/castle-suite/PapeRanger" alt="License"></a>
 </p>
@@ -42,6 +42,7 @@ Then open http://localhost:8080. The settings in `.env` are explained in the
 - **Your own sections and tags**: one section per person, pet, car or house, and tags across them.
 - **Search** by title, and **expiry dates** with a badge on what expired or expires soon.
 - **Multi-page documents** straight from the phone camera, plus PDFs and any other file.
+- **[Android app](https://castle.dev.br/PapeRanger/docs/android/)**, which also takes files shared from other apps.
 - **Page editing**: crop, rotate, a "scanned" look, or convert to PNG or PDF, always undoable.
 - **Plain files you can browse**: the volume is an ordinary folder tree with readable names.
 - **Optional encryption at rest**, with the key kept out of the volume.

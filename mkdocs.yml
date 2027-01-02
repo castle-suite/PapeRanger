@@ -39,6 +39,7 @@ theme:
 nav:
   - Home: index.md
   - Installation: installation.md
+  - Android app: android.md
   - Your documents on disk: storage.md
   - Encryption: encryption.md
   - Security: security.md

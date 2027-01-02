@@ -24,6 +24,13 @@ It takes a JDK (17 or later) and the Android SDK, found through `ANDROID_HOME`:
 
 The debug build installs next to the released app. `-PappVersion=1.2.3` sets the version.
 
+## Release
+
+`release.yml` builds the app with each version of the server, signs it and attaches it to the
+GitHub release as `PapeRanger.apk`. The key is in two repository secrets, `ANDROID_KEYSTORE_BASE64` and
+`ANDROID_KEYSTORE_PASSWORD`. Every version must be signed with the same key, or Android refuses
+the update. Without the key, `assembleRelease` makes an unsigned APK.
+
 ## How it's made
 
 | File | What |

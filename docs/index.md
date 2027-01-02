@@ -25,6 +25,7 @@ when you want them.
 - **Made for the phone camera**: one photo per page, straight from the camera, or PDFs and any
   other file. Photos are turned the right way up and lose the metadata cameras record (GPS
   position, device).
+- **[Android app](android.md)**: opens your server, and takes files shared from other apps.
 - **Edit a photographed page**: crop, rotate, a "scanned" look, a smaller size, or convert it
   to PNG or PDF. The page as uploaded is kept, so every edit can be undone.
 - **Plain files you can browse**: the volume is an ordinary folder tree, and a scan picks up
@@ -47,6 +48,7 @@ when you want them.
 ## Where to go next
 
 - [Installation](installation.md): Docker Compose, and the settings in `.env`
+- [Android app](android.md): installing it, and sharing files to it
 - [Your documents on disk](storage.md): how the volume is laid out, and scanning files you add by hand
 - [Encryption](encryption.md): encrypting the volume, and keeping the key safe
 - [Security](security.md): the optional login, and running PapeRanger outside your home network

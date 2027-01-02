@@ -1,6 +1,6 @@
 services:
   paperanger:
-    image: ghcr.io/gusfurtado/paperanger:latest
+    image: ghcr.io/castle-suite/paperanger:latest
     # To build from source instead, replace `image` with:
     # build: .
     container_name: paperanger
