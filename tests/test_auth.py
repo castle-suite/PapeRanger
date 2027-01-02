@@ -1,10 +1,10 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app import auth as auth_module
-from app.auth import AuthConfigError, Throttle, load_credentials_from_env
-from app.main import create_app
-from app.storage import Library
+from server import auth as auth_module
+from server.auth import AuthConfigError, Throttle, load_credentials_from_env
+from server.main import create_app
+from server.storage import Library
 
 from .conftest import JPEG
 

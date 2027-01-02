@@ -27,7 +27,7 @@
 }
 
 /* Themes: six classes from the RPG icon set (rpg-icons/paletas.json), each light and
-   dark. frontend/theme.js sets data-theme (the class) and data-mode (light or dark,
+   dark. web/theme.js sets data-theme (the class) and data-mode (light or dark,
    resolved from "auto" by the system's setting) on <html>. The theme moves the
    accent, the stripe and, in dark mode, tints the neutrals with the class's shadow;
    the icon and "Ranger" in the wordmark stay the app's own. The class blocks below

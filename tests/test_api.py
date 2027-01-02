@@ -1,8 +1,8 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import create_app
-from app.storage import Library
+from server.main import create_app
+from server.storage import Library
 
 from .conftest import JPEG, image, size_of, tree
 

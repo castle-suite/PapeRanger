@@ -1,6 +1,6 @@
 """PapeRanger's HTTP API and static frontend.
 
-Run with `uvicorn app.main:create_app --factory`. Configuration comes from the
+Run with `uvicorn server.main:create_app --factory`. Configuration comes from the
 environment: DATA_DIR (default /data), ENCRYPTION_KEY or ENCRYPTION_KEY_FILE, and
 USERNAME with PASSWORD or PASSWORD_FILE to turn on the login (see auth.py)."""
 
@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field
 from .auth import COOKIE_NAME, SESSION_SECONDS, Auth, load_credentials_from_env
 from .storage import Library, LibraryError, load_key_from_env
 
-FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
 # Served inline (previewed in the browser). Anything else is only ever sent as
 # a download, so an uploaded HTML/SVG file can't run scripts in the app's origin.
@@ -359,7 +359,7 @@ class CropBox(BaseModel):
 
 
 class PageEdits(BaseModel):
-    """See app/images.py: rotation and crop, filter, size and format."""
+    """See server/images.py: rotation and crop, filter, size and format."""
     rotate: int = Field(0, description="Clockwise degrees: 0, 90, 180 or 270. Applied before `crop`.")
     crop: Optional[CropBox] = None
     filter: Optional[str] = Field(None, description="`scan` (a photo of paper: grayscale, contrast stretched), or none.")
@@ -632,5 +632,5 @@ def create_app(library: Optional[Library] = None, credentials: Optional[Tuple[st
     app.include_router(router)
     # Mounted last so it doesn't shadow the API. The frontend only uses relative
     # URLs, so the app also works behind a reverse proxy under a path prefix.
-    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+    app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")
     return app
