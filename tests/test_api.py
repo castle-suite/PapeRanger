@@ -165,3 +165,11 @@ def test_frontend_is_served(client):
     res = client.get("/")
     assert res.status_code == 200
     assert "<title>PapeRanger</title>" in res.text
+
+
+def test_an_updated_frontend_is_noticed(client):
+    res = client.get("/app.js")
+    assert res.headers["cache-control"] == "no-cache"
+    again = client.get("/app.js", headers={"If-None-Match": res.headers["etag"]})
+    assert again.status_code == 304
+    assert again.headers["cache-control"] == "no-cache"
