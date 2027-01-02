@@ -25,11 +25,12 @@
     return dialogs[dialogs.length - 1] || null;
   }
 
-  // Whether there was something to go back from. A dialog that refuses to close (the login)
+  // Whether there was something to go back from. What isn't a dialog is the page's to close, by
+  // cancelling the event. A dialog that refuses to close (the login)
   // doesn't count, unless it refused by asking something in another dialog.
   function back() {
     var dialog = topDialog();
-    if (!dialog) return false;
+    if (!dialog) return !window.dispatchEvent(new CustomEvent('castle:back', { cancelable: true }));
     if (dialog.requestClose) dialog.requestClose();
     else if (dialog.dispatchEvent(new Event('cancel', { cancelable: true }))) dialog.close();
     return topDialog() !== dialog;

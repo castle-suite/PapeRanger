@@ -51,7 +51,7 @@
             android:ellipsize="middle"
             android:maxLines="2"
             android:paddingVertical="8dp"
-            android:textColor="#F6FBF9"
+            android:textColor="@color/on_bar"
             android:textSize="14sp"
             tools:text="@string/saved" />
 
@@ -62,6 +62,6 @@
             android:layout_height="48dp"
             android:text="@string/open"
             android:textAllCaps="false"
-            android:textColor="#9CCC65" />
+            android:textColor="@color/bar_action" />
     </LinearLayout>
 </FrameLayout>
