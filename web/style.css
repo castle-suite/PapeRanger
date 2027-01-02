@@ -1021,6 +1021,11 @@ dialog h3 {
   font-size: 0.8rem;
 }
 
+a.no-preview {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
 .no-preview svg {
   width: 32px;
   height: 32px;

@@ -27,6 +27,16 @@ INLINE_MIME_TYPES = {"image/jpeg", "image/png", "image/webp", "image/gif", "imag
 
 router = APIRouter(prefix="/api")
 
+
+class WebFiles(StaticFiles):
+    """The web app, always checked for a newer version (a 304 when there's none). Left to
+    guess, browsers keep the old scripts for days after an update."""
+
+    def file_response(self, *args, **kwargs) -> Response:
+        response = super().file_response(*args, **kwargs)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
 # The only API routes reachable without a session when the login is on: the
 # health check (Docker's), and what the login screen itself needs.
 PUBLIC_API_PATHS = {"/api/health", "/api/session", "/api/login", "/api/logout"}
@@ -632,5 +642,5 @@ def create_app(library: Optional[Library] = None, credentials: Optional[Tuple[st
     app.include_router(router)
     # Mounted last so it doesn't shadow the API. The frontend only uses relative
     # URLs, so the app also works behind a reverse proxy under a path prefix.
-    app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")
+    app.mount("/", WebFiles(directory=WEB_DIR, html=True), name="web")
     return app

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="server_address">Server address</string>
+    <string name="server_help">The address you open %s with in the browser, such as 192.168.0.10:8000.</string>
+    <string name="connect">Connect</string>
+    <string name="connecting">Connecting…</string>
+    <string name="cancel">Cancel</string>
+    <string name="retry">Try again</string>
+    <string name="change_server">Change server</string>
+    <string name="open">Open</string>
+    <string name="app_settings">App settings</string>
+
+    <string name="bad_address">This isn\'t a valid address. Example: 192.168.0.10:8000</string>
+    <string name="not_this_app">There\'s a server at this address, but it isn\'t %s.</string>
+    <string name="unreachable">No answer from %s. Check the address, and that the phone is on the same network as the server.</string>
+    <string name="bad_certificate">The certificate of %s isn\'t trusted by this phone.</string>
+    <string name="server_error">%1$s answered with an error (%2$d).</string>
+    <string name="local_network_denied">Android needs your permission for the app to reach devices on your network, where the server is.</string>
+    <string name="old_webview">Update “Android System WebView” in the Play Store to use this app.</string>
+
+    <string name="downloading">Downloading %s…</string>
+    <string name="saved">Saved to Downloads: %s</string>
+    <string name="download_failed">The download failed.</string>
+    <string name="share_unsupported">Update your server to receive files from other apps.</string>
+    <string name="share_failed">This app can\'t read what was shared.</string>
+</resources>

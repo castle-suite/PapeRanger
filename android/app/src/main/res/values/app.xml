@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What makes this the PapeRanger app; everything else is shared by the Castle apps.
+     app_name is also how a server is recognized: its page's title starts with it. -->
+<resources>
+    <string name="app_name" translatable="false">PapeRanger</string>
+    <color name="background">#F9F9F7</color>
+    <color name="accent">#2E7D32</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="icon_background">#4C8F3F</color>
+</resources>

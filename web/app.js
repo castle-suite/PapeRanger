@@ -127,6 +127,7 @@
   // --- state ------------------------------------------------------------------
 
   var sections = [];
+  var sectionsLoaded = false;
   var tags = [];
   var documents = [];  // every document of the active section; the tag filter is applied when rendering
   var activeSectionId = null;
@@ -143,6 +144,7 @@
   var editingDoc = null;
   var formTagIds = [];
   var pendingFiles = [];
+  var sharedFiles = [];  // sent from other apps, waiting for the form; see offerSharedFiles
   var pagesChangedDuringEdit = false;
   var selectMode = false;
   var selectedIds = [];  // in the order they were selected, which is the order of a merged PDF
@@ -295,6 +297,7 @@
   function loadSections() {
     return api('GET', 'api/sections').then(function (list) {
       sections = list;
+      sectionsLoaded = true;
       if (!findById(sections, activeSectionId)) {
         var remembered = recall(ACTIVE_SECTION_KEY);
         activeSectionId = findById(sections, remembered) ? remembered : (sections[0] ? sections[0].id : null);
@@ -344,6 +347,7 @@
   function refresh() {
     return Promise.all([loadSections(), loadTags()]).then(loadDocuments).then(function () {
       if (manageDialog.open) renderManage();
+      offerSharedFiles();
     });
   }
 
@@ -705,6 +709,15 @@
         img.src = url;
         img.alt = '';
         figure.appendChild(img);
+      } else if (page.mime === 'application/pdf' && navigator.pdfViewerEnabled === false) {
+        // Phones don't show a PDF inside a page: it opens in the app they have for it.
+        var openPdf = el('a', 'no-preview');
+        openPdf.href = url;
+        openPdf.target = '_blank';
+        openPdf.rel = 'noopener';
+        openPdf.innerHTML = icon('file-text');
+        openPdf.appendChild(el('span', null, t('openPdf')));
+        figure.appendChild(openPdf);
       } else if (page.mime === 'application/pdf') {
         var frame = el('iframe');
         frame.src = url;
@@ -997,6 +1010,47 @@
 
   cameraInput.addEventListener('change', function () { addPendingFiles(cameraInput.files); });
   filesInput.addEventListener('change', function () { addPendingFiles(filesInput.files); });
+
+  // --- files shared from other apps, in the Android app (android/) ------------------------
+
+  // The app hands over each file at an address only this page is told.
+  window.addEventListener('castle:share', function (ev) {
+    ev.preventDefault();
+    Promise.all(ev.detail.files.map(function (file) {
+      return fetch(file.url).then(function (res) {
+        if (!res.ok) throw new Error('unreadable');
+        return res.blob();
+      }).then(function (blob) {
+        return new File([blob], file.name, { type: file.type });
+      });
+    })).then(function (files) {
+      sharedFiles = sharedFiles.concat(files);
+      offerSharedFiles();
+    }).catch(function () {
+      alert(t('sharedUnreadable'));
+    });
+  });
+
+  // They go into a new document, once there's a session and a section to put it in. One
+  // being created gets them as more pages; one being edited is finished first.
+  function offerSharedFiles() {
+    if (!sharedFiles.length || !sectionsLoaded || loginDialog.open) return;
+    if (!sections.length) {
+      if (!sectionDialog.open) openSectionDialog(null);
+      return;
+    }
+    if (documentDialog.open && editingDoc) return;
+    if (!documentDialog.open) openDocumentDialog(null);
+    if (!titleInput.value.trim()) titleInput.value = titleFromFile(sharedFiles[0].name);
+    addPendingFiles(sharedFiles);
+    sharedFiles = [];
+  }
+
+  function titleFromFile(name) {
+    return name.replace(/\.[^.]+$/, '').replace(/_+/g, ' ').trim().slice(0, titleInput.maxLength);
+  }
+
+  documentDialog.addEventListener('close', offerSharedFiles);
 
   $('cancelDocument').addEventListener('click', function () {
     documentDialog.close();
@@ -1498,6 +1552,16 @@
     renderManage();
     manageDialog.showModal();
   });
+
+  // In the Android app, the one setting that isn't the server's: which server it is.
+  if (window.castleApp) {
+    $('serverField').hidden = false;
+    $('serverAddress').textContent = location.origin + location.pathname.replace(/\/$/, '');
+    $('changeServerBtn').addEventListener('click', function () {
+      manageDialog.close();
+      window.castleApp.changeServer();
+    });
+  }
 
   closeOnBackdropClick(manageDialog);
   $('closeManage').addEventListener('click', function () { manageDialog.close(); });
