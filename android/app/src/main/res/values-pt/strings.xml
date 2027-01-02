@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="server_address">Endereço do servidor</string>
+    <string name="server_help">O endereço que você usa para abrir o %s no navegador, como 192.168.0.10:8000.</string>
+    <string name="connect">Conectar</string>
+    <string name="connecting">Conectando…</string>
+    <string name="cancel">Cancelar</string>
+    <string name="retry">Tentar de novo</string>
+    <string name="change_server">Trocar de servidor</string>
+    <string name="open">Abrir</string>
+    <string name="app_settings">Configurações do app</string>
+
+    <string name="bad_address">Este endereço não é válido. Exemplo: 192.168.0.10:8000</string>
+    <string name="not_this_app">Há um servidor neste endereço, mas não é o %s.</string>
+    <string name="unreachable">%s não respondeu. Confira o endereço e se o celular está na mesma rede do servidor.</string>
+    <string name="bad_certificate">Este celular não confia no certificado de %s.</string>
+    <string name="server_error">%1$s respondeu com um erro (%2$d).</string>
+    <string name="local_network_denied">O Android precisa da sua permissão para o app acessar os aparelhos da sua rede, onde está o servidor.</string>
+    <string name="old_webview">Atualize o “WebView do sistema Android” na Play Store para usar este app.</string>
+
+    <string name="downloading">Baixando %s…</string>
+    <string name="saved">Salvo em Downloads: %s</string>
+    <string name="download_failed">O download falhou.</string>
+    <string name="share_unsupported">Atualize o servidor para receber arquivos de outros apps.</string>
+    <string name="share_failed">O app não conseguiu ler o que foi compartilhado.</string>
+</resources>
