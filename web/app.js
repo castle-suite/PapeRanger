@@ -1050,7 +1050,7 @@
   // --- page editor ------------------------------------------------------------------------
   //
   // Edits are a recipe the server applies to the page as uploaded (see
-  // app/images.py): rotation, a crop box, a filter, a size and a format. The
+  // server/images.py): rotation, a crop box, a filter, a size and a format. The
   // editor draws on a scaled-down preview of that upload: rotation is done here
   // on a canvas, Cropper.js only draws the box, and the box is sent as fractions
   // of the rotated image, so the preview's size doesn't matter.

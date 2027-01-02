@@ -5,7 +5,7 @@ import pytest
 from cryptography.fernet import Fernet
 from PIL import Image
 
-from app.storage import META_DIR_NAME, Library
+from server.storage import META_DIR_NAME, Library
 
 JPEG = b"\xff\xd8\xff\xe0 not really a jpeg"
 PNG = b"\x89PNG not really a png"
